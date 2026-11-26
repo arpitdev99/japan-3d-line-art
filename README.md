@@ -6,6 +6,26 @@
 
 ---
 
+## Visual Gallery
+
+### All 5 Animated Scenes
+
+| 1. Mount Fuji at Dawn | 2. Kyoto's Red Shrine Gates |
+| :---: | :---: |
+| ![Mount Fuji at Dawn](./previews/scene-01-mount-fuji.jpg) | ![Kyoto's Red Shrine Gates](./previews/scene-02-red-shrine-gates.jpg) |
+| **3. Rainy Night in Kyoto** | **4. Castle & Paper Cranes** |
+| ![Rainy Night in Kyoto](./previews/scene-03-rainy-kyoto.jpg) | ![Castle & Paper Cranes](./previews/scene-04-castle-cranes.jpg) |
+| **5. Tokyo Tower & Bullet Train** | **Interactive Story Panel & Controls** |
+| ![Tokyo Tower & Bullet Train](./previews/scene-05-tokyo-tower.jpg) | ![Interactive UI Showcase](./previews/ui-showcase.jpg) |
+
+### Extra Visual Themes
+
+| Architectural Blueprint Theme | Kintsugi Gold Theme |
+| :---: | :---: |
+| ![Blueprint Theme](./previews/theme-blueprint.jpg) | ![Kintsugi Gold Theme](./previews/theme-gold.jpg) |
+
+---
+
 ## The 5 Places You Visit
 
 | Scene | Place in Japan | What You See in 3D |
@@ -54,7 +74,7 @@ Switch visual styles anytime with the panel buttons, the fullscreen pill bar, or
 - **Works on Desktop & Touchscreens:** Supports pointer drag, touch swipe, and two-finger pinch zoom.
 - **Full Keyboard Control & Screen Reader Support:** Keyboard shortcuts for every action plus live chapter announcements (`aria-live`).
 - **Reduced Motion Aware:** Respects your device's reduced-motion accessibility setting while letting you opt into motion when pressing play.
-- **Ultra-Lightweight Static Bundle (~610 KB total):** Pure vanilla HTML, CSS, and JavaScript ES modules — loads near-instantly on Vercel with no server or build step required.
+- **Zero Dependencies & Zero Build Step:** Pure vanilla HTML, CSS, and JavaScript ES modules — runs immediately without `npm install`.
 
 ---
 
@@ -75,23 +95,36 @@ Switch visual styles anytime with the panel buttons, the fullscreen pill bar, or
 
 ---
 
-## How to Publish on Vercel
+## How to Run Locally
 
-### Option 1 — Link Your GitHub Repo (Easiest)
+You do **not** need `npm install` or any build tool. Because the app uses modern JavaScript ES modules (`<script type="module">`), open it through a tiny local web server rather than double-clicking `index.html`.
 
-1. Upload the files in this folder to a new GitHub repository.
-2. Go to [vercel.com/new](https://vercel.com/new) and import that repository.
-3. Use these settings:
-   - **Framework Preset:** `Other`
-   - **Build Command:** *(leave empty)*
-   - **Output Directory:** `.`
-4. Click **Deploy** — your live link will be ready in seconds.
-
-### Option 2 — Deploy Using Vercel CLI
+### Step 1 — Download or Clone the Repository
 
 ```bash
-npx vercel --prod
+git clone <your-repo-url>
+cd sen-japan-3d-journey
 ```
+*(Or click **Code → Download ZIP** on GitHub and unzip the folder.)*
+
+### Step 2 — Start Any Simple Local Server
+
+Pick whichever tool you already have installed:
+
+- **Option A — Python (Mac / Linux / Windows):**
+  ```bash
+  python -m http.server 8080
+  ```
+- **Option B — Node.js:**
+  ```bash
+  npx serve .
+  ```
+- **Option C — VS Code (No Terminal):**
+  Open the folder in VS Code, install the **Live Server** extension, and click **Go Live** at the bottom right.
+
+### Step 3 — Open in Your Browser
+
+Visit **`http://localhost:8080`** (or the local URL printed in your terminal) in Chrome, Edge, Firefox, or Safari.
 
 ---
 
@@ -101,9 +134,10 @@ npx vercel --prod
 .
 ├── index.html          # Main web page & social share preview tags
 ├── styles.css          # Layout, typography & color themes
-├── og-preview.jpg      # Preview image shown when shared on X / LinkedIn / WhatsApp
-├── vercel.json         # Clean URLs & caching settings for Vercel
+├── og-preview.jpg      # Preview image shown when shared on social media
+├── vercel.json         # Optional static hosting config (headers & clean URLs)
 ├── LICENSE             # MIT License (free to fork, improve & share)
+├── previews/           # 8 demo gallery images for this README
 └── js/
     ├── app.js          # App logic, 3D camera movement & controls
     ├── audio.js        # Built-in relaxing koto music & rain sound generator
@@ -118,4 +152,3 @@ npx vercel --prod
 ## License & Remixing
 
 Shared as a completed open-source project under the [MIT License](./LICENSE). This repository will not receive ongoing updates, so anyone is warmly welcome to fork it, add new scenes, improve the visuals or music, and build their own version.
-
